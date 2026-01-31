@@ -105,7 +105,7 @@ def generate_weight_history(steps=30, size=8):
 def animate_weight_heatmap(matrix_stack, dt=0.2, resolution=(1080, 1080), file_name="weight_animation", title_str=""):
     config.pixel_width = resolution[0]
     config.pixel_height = resolution[1]
-    config.frame_rate = 10
+    config.frame_rate = 30
     config.disable_caching = True
     config.max_files_cached = 1000000
     
@@ -118,10 +118,12 @@ def animate_weight_heatmap(matrix_stack, dt=0.2, resolution=(1080, 1080), file_n
 
 if __name__ == "__main__":
     # Example with a 20x20 matrix and a title
-    weight_data = generate_weight_history(steps=30, size=20)
+    #weight_data = generate_weight_history(steps=30, size=20)
+    
+    weight_data = torch.randn(20, 50, 50)
     animate_weight_heatmap(
         weight_data, 
-        dt=0.1,
+        dt=0.04,
         file_name = "wt_animation",
         title_str="Neural Weight Distribution"
     )

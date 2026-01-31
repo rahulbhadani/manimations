@@ -77,7 +77,7 @@ class LargeWeightMatrixAnime(Scene):
 
 def animate_large_heatmap(matrix_stack, dt=0.2, resolution=(1920, 1080), file_name="large_wt_anim", title_str=""):
     config.pixel_width, config.pixel_height = resolution
-    config.frame_rate = 15
+    config.frame_rate = 30
     config.disable_caching = True
     config.output_file = file_name
 
@@ -86,12 +86,12 @@ def animate_large_heatmap(matrix_stack, dt=0.2, resolution=(1920, 1080), file_na
 
 if __name__ == "__main__":
     print("Generating matrix...")
-    large_data = torch.randn(20, 50, 50) 
+    large_data = torch.randn(20, 1000, 1000) 
     
     print("Starting render...")
     animate_large_heatmap(
         large_data, 
-        dt=0.1,
+        dt=0.04,
         file_name="large_weights_evolution",
         title_str="Weight Evolution"
     )
